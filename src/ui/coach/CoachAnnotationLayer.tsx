@@ -1,6 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import type { CoachReport, LensId } from "../../domain/shared/types";
 import { BalanceLensRenderer } from "./lenses/BalanceLensRenderer";
+import { EyeFlowLensRenderer } from "./lenses/EyeFlowLensRenderer";
+import { HierarchyLensRenderer } from "./lenses/HierarchyLensRenderer";
+import { GroupingLensRenderer } from "./lenses/GroupingLensRenderer";
+import { FocalConflictLensRenderer } from "./lenses/FocalConflictLensRenderer";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 interface Props {
@@ -35,17 +39,27 @@ export function CoachAnnotationLayer({ report, activeLenses, canvasWidth, canvas
         }}
       >
         {activeAnnotations.map((annotation) => {
-          if (annotation.lens === "balance") {
-            return (
-              <BalanceLensRenderer
-                key="balance"
-                annotation={annotation}
-                canvasWidth={canvasWidth}
-                canvasHeight={canvasHeight}
-              />
-            );
+          switch (annotation.lens) {
+            case "balance":
+              return (
+                <BalanceLensRenderer
+                  key="balance"
+                  annotation={annotation}
+                  canvasWidth={canvasWidth}
+                  canvasHeight={canvasHeight}
+                />
+              );
+            case "eyeFlow":
+              return <EyeFlowLensRenderer key="eyeFlow" annotation={annotation} />;
+            case "hierarchy":
+              return <HierarchyLensRenderer key="hierarchy" annotation={annotation} />;
+            case "grouping":
+              return <GroupingLensRenderer key="grouping" annotation={annotation} />;
+            case "focalConflict":
+              return <FocalConflictLensRenderer key="focalConflict" annotation={annotation} />;
+            default:
+              return null;
           }
-          return null;
         })}
       </motion.svg>
     </AnimatePresence>
